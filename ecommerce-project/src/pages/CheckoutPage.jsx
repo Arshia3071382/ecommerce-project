@@ -1,7 +1,15 @@
-import './checkout-header.css';
-import './CheckoutPage.css';
+import { Link } from 'react-router'
+import { formatMoney } from '../utils/money'
+import './Checkout-header.css'
+import './CheckoutPage.css'
 
 export function CheckoutPage({ cart = [] }) {
+  let totalQuantity = 0
+
+  cart.forEach((cartItem) => {
+    totalQuantity += cartItem.quantity
+  })
+
   return (
     <>
       <title>تسویه‌حساب</title>
@@ -9,19 +17,22 @@ export function CheckoutPage({ cart = [] }) {
       <div className="checkout-header">
         <div className="header-content">
           <div className="checkout-header-left-section">
-            <a href="/">
-              <img className="logo" src="images/logo.png" />
-              <img className="mobile-logo" src="images/mobile-logo.png" />
-            </a>
+            <Link to="/">
+              <img className="logo" src="/images/logo.png" />
+              <img className="mobile-logo" src="/images/mobile-logo.png" />
+            </Link>
           </div>
 
           <div className="checkout-header-middle-section">
-            Checkout (<a className="return-to-home-link"
-              href="/">3 items</a>)
+            Checkout (
+            <Link className="return-to-home-link" to="/">
+              {totalQuantity} items
+            </Link>
+            )
           </div>
 
           <div className="checkout-header-right-section">
-            <img src="images/icons/checkout-lock-icon.png" />
+            <img src="/images/icons/checkout-lock-icon.png" />
           </div>
         </div>
       </div>
@@ -35,23 +46,28 @@ export function CheckoutPage({ cart = [] }) {
               return (
                 <div key={cartItem.productId} className="cart-item-container">
                   <div className="delivery-date">
-                    {cartItem.product.name}
+                    Delivery date: Tuesday, June 21
                   </div>
 
                   <div className="cart-item-details-grid">
-                    <img className="product-image"
-                      src={cartItem.product.image} />
+                    <img
+                      className="product-image"
+                      src={cartItem.product.image}
+                    />
 
                     <div className="cart-item-details">
                       <div className="product-name">
-                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                        {cartItem.product.name}
                       </div>
                       <div className="product-price">
-                        $10.90
+                        {formatMoney(cartItem.product.priceCents)}
                       </div>
                       <div className="product-quantity">
                         <span>
-                          Quantity: <span className="quantity-label">{cartItem.quantity}</span>
+                          Quantity:{' '}
+                          <span className="quantity-label">
+                            {cartItem.quantity}
+                          </span>
                         </span>
                         <span className="update-quantity-link link-primary">
                           Update
@@ -67,9 +83,12 @@ export function CheckoutPage({ cart = [] }) {
                         Choose a delivery option:
                       </div>
                       <div className="delivery-option">
-                        <input type="radio" defaultChecked
+                        <input
+                          type="radio"
+                          defaultChecked
                           className="delivery-option-input"
-                          name={`delivery-option-${cartItem.productId}`} />
+                          name={`delivery-option-${cartItem.productId}`}
+                        />
                         <div>
                           <div className="delivery-option-date">
                             Tuesday, June 21
@@ -80,9 +99,11 @@ export function CheckoutPage({ cart = [] }) {
                         </div>
                       </div>
                       <div className="delivery-option">
-                        <input type="radio"
+                        <input
+                          type="radio"
                           className="delivery-option-input"
-                          name={`delivery-option-${cartItem.productId}`} />
+                          name={`delivery-option-${cartItem.productId}`}
+                        />
                         <div>
                           <div className="delivery-option-date">
                             Wednesday, June 15
@@ -93,9 +114,11 @@ export function CheckoutPage({ cart = [] }) {
                         </div>
                       </div>
                       <div className="delivery-option">
-                        <input type="radio"
+                        <input
+                          type="radio"
                           className="delivery-option-input"
-                          name={`delivery-option-${cartItem.productId}`} />
+                          name={`delivery-option-${cartItem.productId}`}
+                        />
                         <div>
                           <div className="delivery-option-date">
                             Monday, June 13
@@ -108,14 +131,12 @@ export function CheckoutPage({ cart = [] }) {
                     </div>
                   </div>
                 </div>
-              );
+              )
             })}
           </div>
 
           <div className="payment-summary">
-            <div className="payment-summary-title">
-              Payment Summary
-            </div>
+            <div className="payment-summary-title">Payment Summary</div>
 
             <div className="payment-summary-row">
               <div>Items (3):</div>
@@ -149,5 +170,5 @@ export function CheckoutPage({ cart = [] }) {
         </div>
       </div>
     </>
-  );
+  )
 }
